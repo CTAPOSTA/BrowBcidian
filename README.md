@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="extension/icons/icon-128.png" width="84" alt="Obsidian YouTube Notes">
+  <img src="extension/icons/icon-128.png" width="84" alt="BrowBcidian">
 </p>
 
-# Obsidian YouTube Notes
+# BrowBcidian
 
 Расширение для Firefox (Manifest V2), которое позволяет вести конспекты видео с YouTube и любых веб-страниц в стиле Obsidian и записывать `.md`-файлы с изображениями напрямую в ваше хранилище Obsidian.
 

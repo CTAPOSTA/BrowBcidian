@@ -981,11 +981,11 @@ function buildOneClickInstallerBat(hostPyBase64) {
     '$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)',
     '$BatContent = "@echo off`r`n`"$PythonExe`" -u `"%~dp0host.py`"`r`n"',
     '[System.IO.File]::WriteAllText($HostBat, $BatContent, $Utf8NoBom)',
-    '$ManifestObj = [ordered]@{ name = $HostName; description = "Obsidian YouTube Notes Native Messaging Host"; path = $HostBat; type = "stdio"; allowed_extensions = @($ExtensionId) }',
+    '$ManifestObj = [ordered]@{ name = $HostName; description = "BrowBcidian Native Messaging Host"; path = $HostBat; type = "stdio"; allowed_extensions = @($ExtensionId) }',
     '[System.IO.File]::WriteAllText($ManifestPath, ($ManifestObj | ConvertTo-Json -Depth 4), $Utf8NoBom)',
     'if (-not (Test-Path $RegPath)) { New-Item -Path $RegPath -Force | Out-Null }',
     'Set-ItemProperty -Path $RegPath -Name "(Default)" -Value $ManifestPath',
-    'Write-Host "OK: Obsidian YouTube Notes Native Host installed!" -ForegroundColor Green'
+    'Write-Host "OK: BrowBcidian Native Host installed!" -ForegroundColor Green'
   ].join("\r\n");
 
   const marker = "###PS_" + "START###";

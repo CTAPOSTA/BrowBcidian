@@ -44,7 +44,7 @@ $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 # Write Native Messaging host manifest.
 $ManifestObj = [ordered]@{
     name = $HostName
-    description = "Obsidian YouTube Notes Native Messaging Host"
+    description = "BrowBcidian Native Messaging Host"
     path = $HostBat
     type = "stdio"
     allowed_extensions = @($ExtensionId)

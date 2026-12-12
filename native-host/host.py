@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Native Messaging Host for Obsidian YouTube Notes Firefox extension."""
+"""Native Messaging Host for BrowBcidian Firefox extension."""
 
 from __future__ import annotations
 

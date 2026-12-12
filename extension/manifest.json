@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "name": "Obsidian YouTube Notes",
+  "name": "BrowBcidian",
   "version": "1.0.0",
   "description": "Боковая панель Firefox для конспектов видео с YouTube и прямой записи .md файлов в хранилище Obsidian.",
   "browser_specific_settings": {
@@ -28,14 +28,14 @@
     ]
   },
   "browser_action": {
-    "default_title": "Открыть/скрыть конспект Obsidian",
+    "default_title": "Открыть/скрыть BrowBcidian",
     "default_icon": {
       "32": "icons/icon-32.png",
       "64": "icons/icon-64.png"
     }
   },
   "sidebar_action": {
-    "default_title": "Obsidian Конспект",
+    "default_title": "BrowBcidian",
     "default_panel": "sidebar/sidebar.html",
     "default_icon": {
       "32": "icons/icon-32.png",
