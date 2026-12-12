@@ -1,0 +1,80 @@
+{
+  "manifest_version": 2,
+  "name": "Obsidian YouTube Notes",
+  "version": "1.0.0",
+  "description": "Боковая панель Firefox для конспектов видео с YouTube и прямой записи .md файлов в хранилище Obsidian.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "obsidian-yt-notes@local",
+      "strict_min_version": "109.0"
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "tabs",
+    "activeTab",
+    "theme",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_title": "Открыть/скрыть конспект Obsidian",
+    "default_icon": {
+      "32": "icons/icon.svg",
+      "64": "icons/icon.svg"
+    }
+  },
+  "sidebar_action": {
+    "default_title": "Obsidian Конспект",
+    "default_panel": "sidebar/sidebar.html",
+    "default_icon": {
+      "32": "icons/icon.svg"
+    },
+    "open_at_install": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    "sidebar/*",
+    "guide/*",
+    "icons/*"
+  ],
+  "commands": {
+    "_execute_sidebar_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      },
+      "description": "Открыть или закрыть боковую панель конспекта Obsidian"
+    },
+    "toggle-source-mode": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "Переключить Source Mode"
+    },
+    "insert-timestamp": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "Вставить таймкод видео"
+    }
+  }
+}

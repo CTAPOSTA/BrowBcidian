@@ -1,0 +1,23 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Machine-specific generated Native Host launcher & manifest
+native-host/obsidian_yt_notes.bat
+native-host/obsidian_yt_notes.json
+
+# Packaging / build artifacts
+*.xpi
+*.zip
+dist/
+build/
+web-ext-artifacts/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

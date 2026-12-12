@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obsidian YouTube Notes</title>
+  <link rel="stylesheet" href="guide.css?v=11">
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true">
+    <div class="purple-flare flare-main"></div>
+    <div class="purple-flare flare-secondary"></div>
+    <div class="purple-sheen"></div>
+  </div>
+
+  <div class="wizard-shell is-welcome" id="wizardShell">
+    <main class="stage">
+      <!-- Step 0: Minimal Apple-style Welcome with Thanos snap greeting -->
+      <section class="step-view active" data-step="0">
+        <div class="welcome-center">
+          <div class="hello-stage">
+            <canvas id="helloCanvas" class="hello-canvas" aria-label="Привет / Hello / Hola"></canvas>
+          </div>
+          <p class="welcome-sub" id="welcomeSubtitle"></p>
+
+          <div class="welcome-controls">
+            <div class="lang-switch" id="langSwitch" role="radiogroup" aria-label="Language">
+              <div class="lang-indicator" id="langIndicator" aria-hidden="true"></div>
+              <button type="button" class="lang-pill active" data-lang="ru">Русский</button>
+              <button type="button" class="lang-pill" data-lang="en">English</button>
+              <button type="button" class="lang-pill" data-lang="es">Español</button>
+            </div>
+            <button type="button" class="pill-btn primary start-btn" id="startBtn"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 1: Particle title + 3 blinking dots + 1-click installer -->
+      <section class="step-view" data-step="1">
+        <div class="step-card step-1-stage" id="step1Stage">
+          <div class="s1-hero">
+            <canvas id="s1TitleCanvas" class="s1-title-canvas" aria-label="Подключение к Obsidian"></canvas>
+            <div class="s1-dots" id="s1Dots" aria-live="polite">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+
+          <p class="step-lead s1-lead" id="s1Lead"></p>
+
+          <div class="install-cta-wrap s1-fade-target" id="installCtaWrap">
+            <button type="button" class="pill-btn primary install-cta-btn" id="installHostBtn"></button>
+            <span class="muted install-cta-hint hidden" id="installHintText"></span>
+          </div>
+
+          <div class="card-nav s1-fade-target">
+            <button type="button" class="pill-btn ghost step-prev"></button>
+            <button type="button" class="pill-btn primary" id="s1NextBtn" disabled></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: Vault Confirmation -->
+      <section class="step-view" data-step="2">
+        <div class="step-card step-2-stage" id="step2Stage">
+          <div class="s2-hero">
+            <canvas id="s2TitleCanvas" class="s2-title-canvas" aria-label="Хранилище"></canvas>
+          </div>
+
+          <div class="s2-confirm-block s2-fade-target" id="s2ConfirmBlock">
+            <div class="vault-path-pill" id="s2DetectedPath"></div>
+            <p class="s2-question" id="s2Question"></p>
+            <div class="s2-answer-row" id="s2AnswerRow">
+              <button type="button" class="pill-btn ghost" id="s2OtherBtn"></button>
+              <button type="button" class="pill-btn primary" id="s2YesBtn"></button>
+            </div>
+            <div class="setup-fields hidden" id="s2ManualBlock">
+              <label class="wizard-field hidden" id="s2VaultSelectWrap">
+                <span id="s2VaultLabel"></span>
+                <select id="guideVaultSelect" class="wizard-input"></select>
+              </label>
+
+              <div class="wizard-field" id="guideCustomVaultWrap">
+                <div class="input-pill-group">
+                  <input type="text" id="guideCustomVaultInput" class="wizard-input has-action" placeholder="C:\Users\User\Documents\MyVault">
+                  <button type="button" class="input-arrow-btn" id="browseVaultBtn" title="Выбрать через проводник">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 11L11 5"/>
+                      <path d="M6 5h5v5"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-nav s2-fade-target">
+            <button type="button" class="pill-btn ghost step-prev"></button>
+            <button type="button" class="pill-btn primary hidden" id="s2NextBtn"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Custom Obsidian Template -->
+      <section class="step-view" data-step="3">
+        <div class="step-card">
+          <h1 class="step-title" id="s3Title"></h1>
+          <p class="step-lead" id="s3Lead"></p>
+
+          <div class="code-box">
+            <div class="code-head">
+              <span id="s3CodeLabel"></span>
+              <button type="button" class="pill-btn small" id="copyTemplateBtn"></button>
+            </div>
+            <pre id="templateExample">---
+created: {{date}}
+time: {{time}}
+source: {{url}}
+channel: {{channel}}
+tags: {{tags}}
+---
+
+## Конспект
+
+- </pre>
+          </div>
+
+          <div class="vars-grid" id="s3VarsGrid"></div>
+
+          <div class="card-nav">
+            <button type="button" class="pill-btn ghost step-prev"></button>
+            <button type="button" class="pill-btn primary step-next"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 4: Modes, Shortcuts & Ready -->
+      <section class="step-view" data-step="4">
+        <div class="step-card">
+          <h1 class="step-title" id="s4Title"></h1>
+          <p class="step-lead" id="s4Lead"></p>
+
+          <div class="keys-columns">
+            <div class="keys-group">
+              <h3 id="s4NoteGroupTitle"></h3>
+              <div class="key-row"><kbd>Alt+Shift+O</kbd><span id="kOpenPanel"></span></div>
+              <div class="key-row"><kbd>Ctrl+S / Alt+S</kbd><span id="kSave"></span></div>
+              <div class="key-row"><kbd>Ctrl+E / Alt+E</kbd><span id="kSource"></span></div>
+              <div class="key-row"><kbd>Ctrl+Shift+T / Alt+T</kbd><span id="kTimestamp"></span></div>
+            </div>
+            <div class="keys-group">
+              <h3 id="s4PlayerGroupTitle"></h3>
+              <div class="key-row"><kbd>Alt + Space / K</kbd><span id="kPlay"></span></div>
+              <div class="key-row"><kbd>Alt + ← / →</kbd><span id="kSeek5"></span></div>
+              <div class="key-row"><kbd>Alt + J / L</kbd><span id="kSeek10"></span></div>
+              <div class="key-row"><kbd>Alt + , / .</kbd><span id="kSpeed"></span></div>
+              <div class="key-row"><kbd>Alt + M / C</kbd><span id="kMuteSubs"></span></div>
+              <div class="key-row"><kbd>Alt + 0–9</kbd><span id="kPercent"></span></div>
+            </div>
+          </div>
+
+          <p class="ready-hint muted" id="s4DockHint"></p>
+
+          <div class="card-nav">
+            <button type="button" class="pill-btn ghost step-prev"></button>
+            <button type="button" class="pill-btn primary step-done" id="doneBtn"></button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="guide.js"></script>
+</body>
+</html>
