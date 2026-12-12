@@ -5,10 +5,284 @@ const DEFAULT_SETTINGS = {
   filenameTemplate: "{{date}} - {{title}}",
   defaultTags: "youtube, конспект",
   theme: "auto",
+  language: "ru",
   autoLoadExisting: true,
   autoSave: false,
   pauseOnTimestamp: false
 };
+
+const SIDEBAR_I18N = {
+  ru: {
+    minimizeTitle: "Свернуть",
+    dockMenuTitle: "Расположение панели",
+    dockSidebar: "Боковая панель",
+    dockLeft: "Слева",
+    dockRight: "Справа",
+    dockTop: "Сверху",
+    dockBottom: "Снизу",
+    dockWindow: "Отдельное окно",
+    browseNotesTitle: "Открыть заметку из хранилища",
+    hostDotTitle: "Статус Native Host",
+    settingsTitle: "Настройки хранилища",
+    retryBtn: "Проверить снова",
+    openGuideBtn: "Открыть гайд",
+    vaultTitle: "Хранилище",
+    closeTitle: "Закрыть",
+    noteSearchPlaceholder: "Поиск по заметкам и папкам...",
+    searchAllVault: "Всё хранилище",
+    settingsHeading: "Настройки",
+    closeSettingsTitle: "Закрыть настройки",
+    secVault: "Хранилище",
+    customVaultLabel: "Путь к папке хранилища",
+    subfolderLabel: "Подпапка",
+    secNote: "Записка",
+    noteTemplateLabel: "Шаблон заметки",
+    filenameTemplateLabel: "Шаблон имени файла",
+    tagsLabel: "Теги",
+    tagSearchPlaceholder: "Найти или добавить тег...",
+    themeLabel: "Тема оформления",
+    themeAuto: "Авто (как Firefox)",
+    languageLabel: "Язык",
+    autoLoadLabel: "Автоматически открывать существующий конспект видео",
+    autoSaveLabel: "Автосохранение через 3 сек. после ввода",
+    pauseOnTsLabel: "Ставить видео на паузу при вставке таймкода",
+    untitledPlaceholder: "Без названия",
+    filenameInputTitle: "Название заметки (.md)",
+    toolbarAria: "Инструменты конспекта",
+    timestampTitle: "Вставить таймкод видео (Ctrl+Shift+T)",
+    playPauseTitle: "Пауза / Воспроизведение видео",
+    h2Title: "Заголовок H2",
+    todoTitle: "Задача",
+    bulletTitle: "Пункт списка",
+    quoteTitle: "Цитата",
+    insertHeaderTitle: "Вставить YAML шапку",
+    saveBtnTitle: "Записать .md файл в хранилище (Ctrl+S)",
+    newNoteTitle: "Новая заметка",
+    saveLabel: "Записать",
+    savingLabel: "Запись...",
+    savedLabel: "Записано",
+    saveErrorLabel: "Ошибка",
+    noPathLabel: "Нет пути",
+    sourceModeOn: "Source Mode включён (Ctrl+E)",
+    sourceModeOff: "Source Mode (Ctrl+E)",
+    defaultNoteTitle: "Конспект",
+    defaultNewTitle: "Новый конспект",
+    defaultSectionHeading: "## Конспект",
+    tplSearchPlaceholder: "Поиск шаблона...",
+    nothingFound: "Ничего не найдено",
+    customPathOption: "Указать путь вручную...",
+    defaultTemplateOption: "Стандартный (встроенный)",
+    removeTagTitle: (tag) => `Удалить тег #${tag}`,
+    addTagToNoteTitle: "Добавить тег к записи",
+    inlineTagPlaceholder: "тег...",
+    loadingVaultTags: "Загрузка тегов хранилища...",
+    enterTagHint: "Введите название тега и нажмите Enter",
+    noTagMatches: "Совпадений не найдено",
+    allTagsAdded: "Все теги из хранилища уже добавлены",
+    noVaultTags: "В хранилище пока нет тегов",
+    addTagOption: (tag) => `+ Добавить #${tag}`,
+    hostDisconnected: "Native Host: не подключён",
+    hostAlertMissing:
+      "Не найден локальный скрипт записи файлов. Запустите native-host\\install_host.bat и нажмите «Проверить снова».",
+    chooseVaultInSettings: "Сначала выберите хранилище Obsidian в настройках (⚙).",
+    listNotesError: "Не удалось получить список заметок",
+    notesNotFound: "Заметки не найдены.",
+    readFileError: "Не удалось прочитать файл",
+    tsYouTubeOnly: "Таймкод доступен только на странице видео YouTube",
+    pauseToggleFailed: "Не удалось переключить паузу на вкладке",
+    chooseVaultPrompt: "Укажите хранилище Obsidian в настройках",
+    saveFileError: "Ошибка сохранения файла",
+    propertiesLabel: "Свойства",
+    imageReadError: "Ошибка чтения изображения",
+    imageSaveError: "Не удалось сохранить изображение",
+    seekTo: (label) => `Перемотать на ${label}`,
+    openNoteTitle: (name) => `Открыть заметку: ${name}`,
+    noteNotFound: (name) => `Заметка [[${name}]] не найдена в хранилище`,
+    switchModeFailed: "Не удалось переключить расположение"
+  },
+  en: {
+    minimizeTitle: "Minimize",
+    dockMenuTitle: "Panel layout",
+    dockSidebar: "Sidebar",
+    dockLeft: "Left",
+    dockRight: "Right",
+    dockTop: "Top",
+    dockBottom: "Bottom",
+    dockWindow: "Separate window",
+    browseNotesTitle: "Open note from vault",
+    hostDotTitle: "Native Host status",
+    settingsTitle: "Settings",
+    retryBtn: "Check again",
+    openGuideBtn: "Open guide",
+    vaultTitle: "Vault",
+    closeTitle: "Close",
+    noteSearchPlaceholder: "Search notes and folders...",
+    searchAllVault: "Entire vault",
+    settingsHeading: "Settings",
+    closeSettingsTitle: "Close settings",
+    secVault: "Vault",
+    customVaultLabel: "Vault folder path",
+    subfolderLabel: "Subfolder",
+    secNote: "Note",
+    noteTemplateLabel: "Note template",
+    filenameTemplateLabel: "Filename template",
+    tagsLabel: "Tags",
+    tagSearchPlaceholder: "Find or add tag...",
+    themeLabel: "Theme",
+    themeAuto: "Auto (match Firefox)",
+    languageLabel: "Language",
+    autoLoadLabel: "Automatically open existing note for video",
+    autoSaveLabel: "Auto-save 3s after typing",
+    pauseOnTsLabel: "Pause video when inserting timestamp",
+    untitledPlaceholder: "Untitled",
+    filenameInputTitle: "Note filename (.md)",
+    toolbarAria: "Note tools",
+    timestampTitle: "Insert video timestamp (Ctrl+Shift+T)",
+    playPauseTitle: "Play / Pause video",
+    h2Title: "Heading H2",
+    todoTitle: "Task",
+    bulletTitle: "Bullet item",
+    quoteTitle: "Quote",
+    insertHeaderTitle: "Insert YAML frontmatter",
+    saveBtnTitle: "Save .md file to vault (Ctrl+S)",
+    newNoteTitle: "New note",
+    saveLabel: "Save",
+    savingLabel: "Saving...",
+    savedLabel: "Saved",
+    saveErrorLabel: "Error",
+    noPathLabel: "No vault",
+    sourceModeOn: "Source Mode enabled (Ctrl+E)",
+    sourceModeOff: "Source Mode (Ctrl+E)",
+    defaultNoteTitle: "Note",
+    defaultNewTitle: "New Note",
+    defaultSectionHeading: "## Notes",
+    tplSearchPlaceholder: "Search template...",
+    nothingFound: "Nothing found",
+    customPathOption: "Enter path manually...",
+    defaultTemplateOption: "Default (built-in)",
+    removeTagTitle: (tag) => `Remove tag #${tag}`,
+    addTagToNoteTitle: "Add tag to note",
+    inlineTagPlaceholder: "tag...",
+    loadingVaultTags: "Loading vault tags...",
+    enterTagHint: "Type a tag name and press Enter",
+    noTagMatches: "No matching tags",
+    allTagsAdded: "All vault tags are already added",
+    noVaultTags: "No tags found in vault yet",
+    addTagOption: (tag) => `+ Add #${tag}`,
+    hostDisconnected: "Native Host: disconnected",
+    hostAlertMissing:
+      "Local file helper not found. Open the guide or run native-host\\install_host.bat, then click Check again.",
+    chooseVaultInSettings: "Choose an Obsidian vault in Settings (⚙) first.",
+    listNotesError: "Failed to load vault notes",
+    notesNotFound: "No notes found.",
+    readFileError: "Failed to read file",
+    tsYouTubeOnly: "Timestamps are only available on YouTube video pages",
+    pauseToggleFailed: "Could not toggle video playback on tab",
+    chooseVaultPrompt: "Select an Obsidian vault in Settings",
+    saveFileError: "Failed to save file",
+    propertiesLabel: "Properties",
+    imageReadError: "Failed to read image",
+    imageSaveError: "Failed to save image",
+    seekTo: (label) => `Seek to ${label}`,
+    openNoteTitle: (name) => `Open note: ${name}`,
+    noteNotFound: (name) => `Note [[${name}]] not found in vault`,
+    switchModeFailed: "Could not switch panel layout"
+  },
+  es: {
+    minimizeTitle: "Minimizar",
+    dockMenuTitle: "Posición del panel",
+    dockSidebar: "Barra lateral",
+    dockLeft: "Izquierda",
+    dockRight: "Derecha",
+    dockTop: "Arriba",
+    dockBottom: "Abajo",
+    dockWindow: "Ventana separada",
+    browseNotesTitle: "Abrir nota de la bóveda",
+    hostDotTitle: "Estado de Native Host",
+    settingsTitle: "Ajustes",
+    retryBtn: "Comprobar",
+    openGuideBtn: "Abrir guía",
+    vaultTitle: "Bóveda",
+    closeTitle: "Cerrar",
+    noteSearchPlaceholder: "Buscar notas y carpetas...",
+    searchAllVault: "Toda la bóveda",
+    settingsHeading: "Ajustes",
+    closeSettingsTitle: "Cerrar ajustes",
+    secVault: "Bóveda",
+    customVaultLabel: "Ruta de la bóveda",
+    subfolderLabel: "Subcarpeta",
+    secNote: "Nota",
+    noteTemplateLabel: "Plantilla de nota",
+    filenameTemplateLabel: "Plantilla de nombre",
+    tagsLabel: "Etiquetas",
+    tagSearchPlaceholder: "Buscar o añadir etiqueta...",
+    themeLabel: "Tema",
+    themeAuto: "Auto (como Firefox)",
+    languageLabel: "Idioma",
+    autoLoadLabel: "Abrir automáticamente la nota existente del video",
+    autoSaveLabel: "Autoguardado 3 s después de escribir",
+    pauseOnTsLabel: "Pausar video al insertar marca de tiempo",
+    untitledPlaceholder: "Sin título",
+    filenameInputTitle: "Nombre del archivo (.md)",
+    toolbarAria: "Herramientas de nota",
+    timestampTitle: "Insertar marca de tiempo (Ctrl+Shift+T)",
+    playPauseTitle: "Pausa / Reproducir video",
+    h2Title: "Título H2",
+    todoTitle: "Tarea",
+    bulletTitle: "Elemento de lista",
+    quoteTitle: "Cita",
+    insertHeaderTitle: "Insertar cabecera YAML",
+    saveBtnTitle: "Guardar archivo .md en la bóveda (Ctrl+S)",
+    newNoteTitle: "Nueva nota",
+    saveLabel: "Guardar",
+    savingLabel: "Guardando...",
+    savedLabel: "Guardado",
+    saveErrorLabel: "Error",
+    noPathLabel: "Sin ruta",
+    sourceModeOn: "Source Mode activado (Ctrl+E)",
+    sourceModeOff: "Source Mode (Ctrl+E)",
+    defaultNoteTitle: "Apuntes",
+    defaultNewTitle: "Nueva nota",
+    defaultSectionHeading: "## Apuntes",
+    tplSearchPlaceholder: "Buscar plantilla...",
+    nothingFound: "Sin resultados",
+    customPathOption: "Introducir ruta manualmente...",
+    defaultTemplateOption: "Predeterminada (integrada)",
+    removeTagTitle: (tag) => `Eliminar etiqueta #${tag}`,
+    addTagToNoteTitle: "Añadir etiqueta a la nota",
+    inlineTagPlaceholder: "etiqueta...",
+    loadingVaultTags: "Cargando etiquetas...",
+    enterTagHint: "Escribe una etiqueta y pulsa Enter",
+    noTagMatches: "Sin coincidencias",
+    allTagsAdded: "Todas las etiquetas ya están añadidas",
+    noVaultTags: "Aún no hay etiquetas en la bóveda",
+    addTagOption: (tag) => `+ Añadir #${tag}`,
+    hostDisconnected: "Native Host: desconectado",
+    hostAlertMissing:
+      "No se encontró el script local. Abre la guía o ejecuta native-host\\install_host.bat y pulsa Comprobar.",
+    chooseVaultInSettings: "Elige primero una bóveda de Obsidian en Ajustes (⚙).",
+    listNotesError: "No se pudo cargar la lista de notas",
+    notesNotFound: "No se encontraron notas.",
+    readFileError: "No se pudo leer el archivo",
+    tsYouTubeOnly: "Las marcas de tiempo solo funcionan en videos de YouTube",
+    pauseToggleFailed: "No se pudo pausar o reproducir el video",
+    chooseVaultPrompt: "Elige una bóveda de Obsidian en Ajustes",
+    saveFileError: "Error al guardar el archivo",
+    propertiesLabel: "Propiedades",
+    imageReadError: "Error al leer la imagen",
+    imageSaveError: "No se pudo guardar la imagen",
+    seekTo: (label) => `Ir a ${label}`,
+    openNoteTitle: (name) => `Abrir nota: ${name}`,
+    noteNotFound: (name) => `Nota [[${name}]] no encontrada`,
+    switchModeFailed: "No se pudo cambiar la posición del panel"
+  }
+};
+
+function t(key, ...args) {
+  const lang = settings && SIDEBAR_I18N[settings.language] ? settings.language : "ru";
+  const val = SIDEBAR_I18N[lang][key] !== undefined ? SIDEBAR_I18N[lang][key] : SIDEBAR_I18N.ru[key];
+  return typeof val === "function" ? val(...args) : val;
+}
 
 const el = {
   app: document.querySelector(".app"),
@@ -43,6 +317,7 @@ const el = {
   noteTemplateSelect: document.getElementById("noteTemplateSelect"),
   filenameTemplateInput: document.getElementById("filenameTemplateInput"),
   themeSelect: document.getElementById("themeSelect"),
+  languageSelect: document.getElementById("languageSelect"),
   autoLoadCheckbox: document.getElementById("autoLoadCheckbox"),
   autoSaveCheckbox: document.getElementById("autoSaveCheckbox"),
   pauseOnTsCheckbox: document.getElementById("pauseOnTsCheckbox"),
@@ -135,7 +410,7 @@ function flashSaveButton(label, stateClass) {
   el.saveBtnLabel.textContent = label;
   saveBtnFeedbackTimer = setTimeout(() => {
     el.saveGroup.classList.remove("saved", "error");
-    el.saveBtnLabel.textContent = "Записать";
+    el.saveBtnLabel.textContent = t("saveLabel");
   }, 1600);
 }
 
@@ -225,7 +500,7 @@ function getContextKey(info) {
 
 function buildFilename(info) {
   const tpl = settings.filenameTemplate || "{{date}} - {{title}}";
-  const title = info && info.title ? info.title : "Конспект";
+  const title = info && info.title ? info.title : t("defaultNoteTitle");
   const channel = info && info.channel ? info.channel : "YouTube";
   const id = info && info.videoId ? info.videoId : "";
   const rendered = tpl
@@ -246,7 +521,7 @@ function currentTimeHm() {
 function buildDefaultNoteTemplate(info) {
   const tags = (settings.defaultTags || "")
     .split(",")
-    .map((t) => t.trim().replace(/^#/, ""))
+    .map((tg) => tg.trim().replace(/^#/, ""))
     .filter(Boolean);
 
   const lines = ["---", `created: ${todayIso()}`];
@@ -263,12 +538,12 @@ function buildDefaultNoteTemplate(info) {
       lines.push(`  - ${tag}`);
     }
   }
-  lines.push("---", "", "## Конспект", "", "- ");
+  lines.push("---", "", t("defaultSectionHeading"), "", "- ");
   return lines.join("\n");
 }
 
 function renderCustomNoteTemplate(rawTemplate, info) {
-  const title = (info && info.title) || "Новый конспект";
+  const title = (info && info.title) || t("defaultNewTitle");
   const url = (info && info.url) || "";
   const channel = (info && info.channel) || "";
   const videoId = (info && info.videoId) || "";
@@ -393,7 +668,50 @@ async function loadSettings() {
   const stored = await browser.storage.local.get("settings");
   settings = { ...DEFAULT_SETTINGS, ...(stored.settings || {}) };
   syncSettingsUi();
+  applySidebarTranslations();
   await applyTheme();
+}
+
+function applySidebarTranslations() {
+  const lang = settings && SIDEBAR_I18N[settings.language] ? settings.language : "ru";
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach((node) => {
+    const key = node.getAttribute("data-i18n");
+    if (key) node.textContent = t(key);
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach((node) => {
+    const key = node.getAttribute("data-i18n-title");
+    if (key) node.title = t(key);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
+    const key = node.getAttribute("data-i18n-placeholder");
+    if (key) node.placeholder = t(key);
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
+    const key = node.getAttribute("data-i18n-aria");
+    if (key) node.setAttribute("aria-label", t(key));
+  });
+
+  if (el.previewToggleBtn) {
+    el.previewToggleBtn.title = sourceMode ? t("sourceModeOn") : t("sourceModeOff");
+  }
+  if (el.saveBtnLabel && !el.saveGroup.classList.contains("saved") && !el.saveGroup.classList.contains("error")) {
+    el.saveBtnLabel.textContent = t("saveLabel");
+  }
+
+  if (el.themeSelect) syncCustomSelect(el.themeSelect);
+  if (el.languageSelect) syncCustomSelect(el.languageSelect);
+  renderVaultSelect();
+  renderNoteTemplateSelect();
+
+  if (!hostConnected && el.hostVersionLabel && el.hostAlertText) {
+    el.hostVersionLabel.textContent = t("hostDisconnected");
+    el.hostAlertText.textContent = t("hostAlertMissing");
+  }
+  if (!sourceMode && el.liveEditor && el.liveEditor.children.length > 0) {
+    renderLiveEditor(activeLineIndex, lastCursorOffset);
+  }
 }
 
 function syncCustomSelect(selectEl) {
@@ -418,7 +736,7 @@ function syncCustomSelect(selectEl) {
     searchInput = document.createElement("input");
     searchInput.type = "text";
     searchInput.className = "pill-select-search";
-    searchInput.placeholder = "Поиск шаблона...";
+    searchInput.placeholder = t("tplSearchPlaceholder");
     searchInput.autocomplete = "off";
     searchInput.spellcheck = false;
     searchInput.addEventListener("click", (ev) => ev.stopPropagation());
@@ -466,7 +784,7 @@ function syncCustomSelect(selectEl) {
     if (shown === 0) {
       const emptyEl = document.createElement("div");
       emptyEl.className = "pill-select-empty";
-      emptyEl.textContent = "Ничего не найдено";
+      emptyEl.textContent = t("nothingFound");
       optionsHost.appendChild(emptyEl);
     }
   };
@@ -540,6 +858,10 @@ function syncSettingsUi() {
   el.filenameTemplateInput.value = settings.filenameTemplate;
   el.themeSelect.value = settings.theme || "auto";
   syncCustomSelect(el.themeSelect);
+  if (el.languageSelect) {
+    el.languageSelect.value = SIDEBAR_I18N[settings.language] ? settings.language : "ru";
+    syncCustomSelect(el.languageSelect);
+  }
   el.autoLoadCheckbox.checked = Boolean(settings.autoLoadExisting);
   el.autoSaveCheckbox.checked = Boolean(settings.autoSave);
   el.pauseOnTsCheckbox.checked = Boolean(settings.pauseOnTimestamp);
@@ -560,7 +882,7 @@ function renderVaultSelect() {
 
   const customOpt = document.createElement("option");
   customOpt.value = "__custom__";
-  customOpt.textContent = "Указать путь вручную...";
+  customOpt.textContent = t("customPathOption");
   select.appendChild(customOpt);
 
   const matched = detectedVaults.find((v) => v.path === settings.vaultPath);
@@ -601,7 +923,7 @@ function renderNoteTemplateSelect() {
 
   const defaultOpt = document.createElement("option");
   defaultOpt.value = "";
-  defaultOpt.textContent = "Стандартный (встроенный)";
+  defaultOpt.textContent = t("defaultTemplateOption");
   select.appendChild(defaultOpt);
 
   const sortedNotes = [...vaultTemplateNotesCache.notes].sort((a, b) => {
@@ -723,7 +1045,7 @@ function renderSettingsTagsChips() {
     removeBtn.type = "button";
     removeBtn.className = "obs-tag-remove";
     removeBtn.textContent = "×";
-    removeBtn.title = `Удалить тег #${tag}`;
+    removeBtn.title = t("removeTagTitle", tag);
     removeBtn.addEventListener("mousedown", (ev) => {
       ev.preventDefault();
     });
@@ -820,15 +1142,15 @@ function renderSettingsTagSuggestions() {
     const emptyEl = document.createElement("div");
     emptyEl.className = "settings-tag-empty";
     if (vaultTagsLoading) {
-      emptyEl.textContent = "Загрузка тегов хранилища...";
+      emptyEl.textContent = t("loadingVaultTags");
     } else if (!hostConnected) {
-      emptyEl.textContent = "Введите название тега и нажмите Enter";
+      emptyEl.textContent = t("enterTagHint");
     } else if (queryLower) {
-      emptyEl.textContent = "Совпадений не найдено";
+      emptyEl.textContent = t("noTagMatches");
     } else if (vaultTagsCache.tags.length > 0) {
-      emptyEl.textContent = "Все теги из хранилища уже добавлены";
+      emptyEl.textContent = t("allTagsAdded");
     } else {
-      emptyEl.textContent = "В хранилище пока нет тегов";
+      emptyEl.textContent = t("noVaultTags");
     }
     menuEl.appendChild(emptyEl);
     return;
@@ -848,7 +1170,7 @@ function renderSettingsTagSuggestions() {
 
     const nameEl = document.createElement("span");
     nameEl.className = "settings-tag-option-name";
-    nameEl.textContent = entry.isCreate ? `+ Добавить #${entry.tag}` : `#${entry.tag}`;
+    nameEl.textContent = entry.isCreate ? t("addTagOption", entry.tag) : `#${entry.tag}`;
 
     btn.appendChild(nameEl);
     if (!entry.isCreate && entry.count > 0) {
@@ -910,6 +1232,7 @@ async function saveSettingsFromUi(closeAfter = false) {
       : el.vaultSelect.value;
 
   const prevTheme = settings.theme;
+  const prevLang = settings.language;
   settings = {
     vaultPath: chosenVault,
     subfolder: el.subfolderInput.value.trim(),
@@ -917,12 +1240,16 @@ async function saveSettingsFromUi(closeAfter = false) {
     filenameTemplate: el.filenameTemplateInput.value.trim() || "{{date}} - {{title}}",
     defaultTags: el.tagsInput.value.trim(),
     theme: el.themeSelect.value || "auto",
+    language: el.languageSelect ? el.languageSelect.value || "ru" : settings.language || "ru",
     autoLoadExisting: el.autoLoadCheckbox.checked,
     autoSave: el.autoSaveCheckbox.checked,
     pauseOnTimestamp: el.pauseOnTsCheckbox.checked
   };
 
   await browser.storage.local.set({ settings });
+  if (settings.language !== prevLang) {
+    applySidebarTranslations();
+  }
   if (settings.theme !== prevTheme) {
     await applyTheme();
   }
@@ -942,9 +1269,8 @@ async function applyHostBootstrap(pingResp) {
   if (!pingResp || !pingResp.ok) {
     hostConnected = false;
     el.hostDot.className = "status-dot error";
-    el.hostVersionLabel.textContent = "Native Host: не подключён";
-    el.hostAlertText.textContent =
-      "Не найден локальный скрипт записи файлов. Запустите native-host\\install_host.bat и нажмите «Проверить снова».";
+    el.hostVersionLabel.textContent = t("hostDisconnected");
+    el.hostAlertText.textContent = t("hostAlertMissing");
     el.hostAlert.classList.remove("hidden");
     return false;
   }
@@ -1052,9 +1378,7 @@ function setDocumentContent(rawText, focusLastLine = false) {
 function setSourceMode(enabled) {
   sourceMode = Boolean(enabled);
   el.previewToggleBtn.classList.toggle("active", sourceMode);
-  el.previewToggleBtn.title = sourceMode
-    ? "Source Mode включён (Ctrl+E)"
-    : "Source Mode (Ctrl+E)";
+  el.previewToggleBtn.title = sourceMode ? t("sourceModeOn") : t("sourceModeOff");
 
   if (sourceMode) {
     syncEditorFromLines();
@@ -1311,14 +1635,14 @@ async function loadNotesList() {
     el.notesList.textContent = "";
     const msg = document.createElement("div");
     msg.className = "muted";
-    msg.textContent = "Сначала выберите хранилище Obsidian в настройках (⚙).";
+    msg.textContent = t("chooseVaultInSettings");
     el.notesList.appendChild(msg);
     return;
   }
 
   const vaultName = settings.vaultPath.replace(/[/\\]+$/, "").split(/[/\\]/).pop();
   if (el.vaultBrowserTitle) {
-    el.vaultBrowserTitle.textContent = vaultName || "Хранилище";
+    el.vaultBrowserTitle.textContent = vaultName || t("vaultTitle");
   }
 
   const query = el.noteSearchInput.value.trim();
@@ -1334,7 +1658,7 @@ async function loadNotesList() {
   if (!resp || !resp.ok) {
     const errEl = document.createElement("div");
     errEl.className = "muted";
-    errEl.textContent = (resp && resp.error) || "Не удалось получить список заметок";
+    errEl.textContent = (resp && resp.error) || t("listNotesError");
     el.notesList.appendChild(errEl);
     return;
   }
@@ -1344,7 +1668,7 @@ async function loadNotesList() {
   if (notes.length === 0 && folders.length === 0) {
     const emptyEl = document.createElement("div");
     emptyEl.className = "muted";
-    emptyEl.textContent = "Заметки не найдены.";
+    emptyEl.textContent = t("notesNotFound");
     el.notesList.appendChild(emptyEl);
     return;
   }
@@ -1380,7 +1704,7 @@ async function openVaultNote(relativePath) {
   });
 
   if (!resp || !resp.ok) {
-    setStatus((resp && resp.error) || "Не удалось прочитать файл", "error");
+    setStatus((resp && resp.error) || t("readFileError"), "error");
     return;
   }
 
@@ -1464,7 +1788,7 @@ async function insertTimestamp() {
     tabId: boundTabId
   });
   if (!freshInfo || !freshInfo.isYouTubeVideo) {
-    setStatus("Таймкод доступен только на странице видео YouTube", "error");
+    setStatus(t("tsYouTubeOnly"), "error");
     return;
   }
 
@@ -1501,7 +1825,7 @@ async function togglePlayPause() {
     payload: { type: "TOGGLE_PAUSE" }
   });
   if (!resp || !resp.ok) {
-    setStatus("Не удалось переключить паузу на вкладке", "error");
+    setStatus(t("pauseToggleFailed"), "error");
   }
   if (sourceMode) {
     el.noteEditor.focus();
@@ -1517,15 +1841,15 @@ async function saveNote() {
   if (!hostConnected) {
     const ok = await checkNativeHost();
     if (!ok) {
-      flashSaveButton("Ошибка", "error");
+      flashSaveButton(t("saveErrorLabel"), "error");
       return false;
     }
   }
 
   if (!settings.vaultPath) {
     setSettingsOpen(true);
-    setStatus("Укажите хранилище Obsidian в настройках", "error");
-    flashSaveButton("Нет пути", "error");
+    setStatus(t("chooseVaultPrompt"), "error");
+    flashSaveButton(t("noPathLabel"), "error");
     return false;
   }
 
@@ -1545,11 +1869,11 @@ async function saveNote() {
     payload.relative_path = existingRelativePath;
   }
 
-  el.saveBtnLabel.textContent = "Запись...";
+  el.saveBtnLabel.textContent = t("savingLabel");
   const resp = await sendNative(payload);
   if (!resp || !resp.ok) {
-    setStatus((resp && resp.error) || "Ошибка сохранения файла", "error");
-    flashSaveButton("Ошибка", "error");
+    setStatus((resp && resp.error) || t("saveFileError"), "error");
+    flashSaveButton(t("saveErrorLabel"), "error");
     return false;
   }
 
@@ -1559,7 +1883,7 @@ async function saveNote() {
   await removeDraft(currentKey);
   syncDockSnapshotNow();
   el.hostAlert.classList.add("hidden");
-  flashSaveButton("Записано", "saved");
+  flashSaveButton(t("savedLabel"), "saved");
   return true;
 }
 
@@ -1755,7 +2079,7 @@ function buildTagsRowElement(tagValues) {
     removeBtn.type = "button";
     removeBtn.className = "obs-tag-remove";
     removeBtn.textContent = "×";
-    removeBtn.title = `Удалить тег #${cleanTag}`;
+    removeBtn.title = t("removeTagTitle", cleanTag);
     removeBtn.addEventListener("click", (ev) => {
       ev.stopPropagation();
       removeTagFromNote(cleanTag);
@@ -1770,13 +2094,13 @@ function buildTagsRowElement(tagValues) {
   addBtn.type = "button";
   addBtn.className = "obs-tag-add";
   addBtn.textContent = "+";
-  addBtn.title = "Добавить тег к записи";
+  addBtn.title = t("addTagToNoteTitle");
   addBtn.addEventListener("click", (ev) => {
     ev.stopPropagation();
     const input = document.createElement("input");
     input.type = "text";
     input.className = "obs-tag-input";
-    input.placeholder = "тег...";
+    input.placeholder = t("inlineTagPlaceholder");
     addBtn.replaceWith(input);
     input.focus();
 
@@ -1819,7 +2143,7 @@ function renderPropertiesCard(props) {
   });
 
   const summary = document.createElement("summary");
-  summary.textContent = "Свойства";
+  summary.textContent = t("propertiesLabel");
   details.appendChild(summary);
 
   const grid = document.createElement("div");
@@ -2000,7 +2324,7 @@ function readBlobAsBase64(blob) {
       const commaIdx = res.indexOf(",");
       resolve(commaIdx !== -1 ? res.slice(commaIdx + 1) : res);
     };
-    reader.onerror = () => reject(reader.error || new Error("Ошибка чтения изображения"));
+    reader.onerror = () => reject(reader.error || new Error(t("imageReadError")));
     reader.readAsDataURL(blob);
   });
 }
@@ -2013,7 +2337,7 @@ async function saveAndInsertImageFile(file) {
   }
   if (!settings.vaultPath) {
     setSettingsOpen(true);
-    setStatus("Укажите хранилище Obsidian в настройках", "error");
+    setStatus(t("chooseVaultPrompt"), "error");
     return;
   }
 
@@ -2029,7 +2353,7 @@ async function saveAndInsertImageFile(file) {
     });
 
     if (!resp || !resp.ok) {
-      setStatus((resp && resp.error) || "Не удалось сохранить изображение", "error");
+      setStatus((resp && resp.error) || t("imageSaveError"), "error");
       return;
     }
 
@@ -2124,7 +2448,7 @@ function appendInlineMarkdown(parent, text) {
         a.className = "yt-timestamp-pill";
         a.textContent = `▶ ${label.trim()}`;
         const seconds = Number(ytSeekMatch[1]);
-        a.title = `Перемотать на ${label.trim()}`;
+        a.title = t("seekTo", label.trim());
         if (currentInfo && currentInfo.isYouTubeVideo && url.includes(currentInfo.videoId)) {
           a.addEventListener("click", (ev) => {
             ev.preventDefault();
@@ -2145,7 +2469,7 @@ function appendInlineMarkdown(parent, text) {
       const span = document.createElement("span");
       span.className = "obs-wikilink";
       span.textContent = alias;
-      span.title = `Открыть заметку: ${targetName}`;
+      span.title = t("openNoteTitle", targetName);
       span.addEventListener("click", () => {
         if (!hostConnected || !settings.vaultPath) return;
         sendNative({
@@ -2160,7 +2484,7 @@ function appendInlineMarkdown(parent, text) {
               res.notes[0];
             openVaultNote(exact.relative_path);
           } else {
-            setStatus(`Заметка [[${targetName}]] не найдена в хранилище`, "error");
+            setStatus(t("noteNotFound", targetName), "error");
           }
         });
       });
@@ -2685,6 +3009,37 @@ function bindEvents() {
   initCustomSelects();
 
   el.themeSelect.addEventListener("change", () => saveSettingsFromUi(false));
+  if (el.languageSelect) {
+    el.languageSelect.addEventListener("change", () => saveSettingsFromUi(false));
+  }
+
+  window.addEventListener("message", (ev) => {
+    const data = ev.data;
+    if (!data || typeof data !== "object") return;
+    if (data.type === "OBSIDIAN_YT_DOCK_EDGE" && panelMode === "dock") {
+      panelEdge = data.edge || "right";
+      updateDockMenuState();
+    }
+  });
+
+  if (browser.storage && browser.storage.onChanged) {
+    browser.storage.onChanged.addListener((changes, areaName) => {
+      if (areaName !== "local" || !changes.settings || !changes.settings.newValue) return;
+      const nextSettings = { ...DEFAULT_SETTINGS, ...changes.settings.newValue };
+      const langChanged = nextSettings.language !== settings.language;
+      const themeChanged = nextSettings.theme !== settings.theme;
+      settings = nextSettings;
+      if (langChanged || themeChanged) {
+        syncSettingsUi();
+      }
+      if (langChanged) {
+        applySidebarTranslations();
+      }
+      if (themeChanged) {
+        applyTheme();
+      }
+    });
+  }
 
   el.vaultSelect.addEventListener("change", () => {
     const isCustom = el.vaultSelect.value === "__custom__";
@@ -3357,21 +3712,12 @@ function handleSwitchPanelMode(targetMode) {
   reqPromise
     .then((res) => {
       if (!res || !res.ok) {
-        setStatus((res && res.error) || "Не удалось переключить расположение", "error");
+        setStatus((res && res.error) || t("switchModeFailed"), "error");
         return;
       }
       if (targetMode.startsWith("dock:") && panelMode === "dock") {
         panelEdge = targetMode.split(":")[1] || "right";
         updateDockMenuState();
-
-  window.addEventListener("message", (ev) => {
-    const data = ev.data;
-    if (!data || typeof data !== "object") return;
-    if (data.type === "OBSIDIAN_YT_DOCK_EDGE" && panelMode === "dock") {
-      panelEdge = data.edge || "right";
-      updateDockMenuState();
-    }
-  });
         return;
       }
       if (panelMode === "window") {

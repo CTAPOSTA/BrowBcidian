@@ -10,13 +10,13 @@
   <div class="app">
     <header class="topbar">
       <div class="topbar-left">
-        <button type="button" class="icon-btn" id="closeDockBtn" title="Свернуть">
+        <button type="button" class="icon-btn" id="closeDockBtn" title="Свернуть" data-i18n-title="minimizeTitle">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
             <line x1="3.5" y1="8.5" x2="12.5" y2="8.5"/>
           </svg>
         </button>
         <div class="dock-menu-anchor">
-          <button type="button" class="icon-btn" id="dockMenuBtn" title="Расположение панели">
+          <button type="button" class="icon-btn" id="dockMenuBtn" title="Расположение панели" data-i18n-title="dockMenuTitle">
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="2.5" width="12" height="11" rx="2"/>
               <line x1="9.5" y1="2.5" x2="9.5" y2="13.5"/>
@@ -25,57 +25,57 @@
           <div class="dock-popover hidden" id="dockPopover" role="menu">
             <button type="button" class="dock-option" data-dock="sidebar">
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="2"/><rect x="2" y="2.5" width="4.5" height="11" rx="1" fill="currentColor" opacity="0.28" stroke="none"/><line x1="6.5" y1="2.5" x2="6.5" y2="13.5"/></svg>
-              <span>Боковая панель</span>
+              <span data-i18n="dockSidebar">Боковая панель</span>
             </button>
             <button type="button" class="dock-option" data-dock="dock:left">
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="2"/><line x1="6" y1="2.5" x2="6" y2="13.5"/></svg>
-              <span>Слева</span>
+              <span data-i18n="dockLeft">Слева</span>
             </button>
             <button type="button" class="dock-option" data-dock="dock:right">
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="2"/><line x1="10" y1="2.5" x2="10" y2="13.5"/></svg>
-              <span>Справа</span>
+              <span data-i18n="dockRight">Справа</span>
             </button>
             <button type="button" class="dock-option" data-dock="dock:top">
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="2"/><line x1="2" y1="6.5" x2="14" y2="6.5"/></svg>
-              <span>Сверху</span>
+              <span data-i18n="dockTop">Сверху</span>
             </button>
             <button type="button" class="dock-option" data-dock="dock:bottom">
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="12" height="11" rx="2"/><line x1="2" y1="9.5" x2="14" y2="9.5"/></svg>
-              <span>Снизу</span>
+              <span data-i18n="dockBottom">Снизу</span>
             </button>
             <div class="dock-sep"></div>
             <button type="button" class="dock-option" data-dock="window">
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="3.5" width="11" height="9" rx="2"/><path d="M9.5 6.5h2v2M11.5 6.5L8.5 9.5"/></svg>
-              <span>Отдельное окно</span>
+              <span data-i18n="dockWindow">Отдельное окно</span>
             </button>
           </div>
         </div>
-        <button type="button" class="icon-btn" id="browseNotesBtn" title="Открыть заметку из хранилища">📂</button>
+        <button type="button" class="icon-btn" id="browseNotesBtn" title="Открыть заметку из хранилища" data-i18n-title="browseNotesTitle">📂</button>
       </div>
       <div class="topbar-actions">
-        <span class="status-dot" id="hostDot" title="Статус Native Host"></span>
-        <button type="button" class="icon-btn" id="toggleSettingsBtn" title="Настройки хранилища">⚙</button>
+        <span class="status-dot" id="hostDot" title="Статус Native Host" data-i18n-title="hostDotTitle"></span>
+        <button type="button" class="icon-btn" id="toggleSettingsBtn" title="Настройки хранилища" data-i18n-title="settingsTitle">⚙</button>
       </div>
     </header>
 
     <div class="alert-banner hidden" id="hostAlert">
       <div class="alert-text" id="hostAlertText"></div>
       <div class="alert-actions">
-        <button type="button" class="btn btn-small" id="retryHostBtn">Проверить снова</button>
-        <button type="button" class="btn btn-small btn-ghost" id="alertGuideBtn">Открыть гайд</button>
+        <button type="button" class="btn btn-small" id="retryHostBtn" data-i18n="retryBtn">Проверить снова</button>
+        <button type="button" class="btn btn-small btn-ghost" id="alertGuideBtn" data-i18n="openGuideBtn">Открыть гайд</button>
       </div>
     </div>
 
     <section class="drawer-panel hidden" id="notesBrowserPanel">
       <div class="drawer-header">
-        <strong id="vaultBrowserTitle">Хранилище</strong>
-        <button type="button" class="icon-btn" id="closeBrowserBtn" title="Закрыть">✕</button>
+        <strong id="vaultBrowserTitle" data-i18n="vaultTitle">Хранилище</strong>
+        <button type="button" class="icon-btn" id="closeBrowserBtn" title="Закрыть" data-i18n-title="closeTitle">✕</button>
       </div>
       <div class="browser-controls">
-        <input type="text" id="noteSearchInput" placeholder="Поиск по заметкам и папкам...">
+        <input type="text" id="noteSearchInput" placeholder="Поиск по заметкам и папкам..." data-i18n-placeholder="noteSearchPlaceholder">
         <label class="checkbox-field compact">
           <input type="checkbox" id="searchAllVaultCheckbox" checked>
-          <span>Всё хранилище</span>
+          <span data-i18n="searchAllVault">Всё хранилище</span>
         </label>
       </div>
       <div class="notes-tree" id="notesList"></div>
@@ -83,11 +83,11 @@
 
     <section class="settings-page hidden" id="settingsPanel">
       <div class="drawer-header">
-        <strong>Настройки</strong>
-        <button type="button" class="icon-btn" id="closeSettingsBtn" title="Закрыть настройки">✕</button>
+        <strong data-i18n="settingsHeading">Настройки</strong>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" title="Закрыть настройки" data-i18n-title="closeSettingsTitle">✕</button>
       </div>
 
-      <h3 class="settings-section-title">Хранилище</h3>
+      <h3 class="settings-section-title" data-i18n="secVault">Хранилище</h3>
 
       <div class="field">
         <span>Obsidian</span>
@@ -104,19 +104,19 @@
       </div>
 
       <label class="field hidden" id="customVaultField">
-        <span>Путь к папке хранилища</span>
+        <span data-i18n="customVaultLabel">Путь к папке хранилища</span>
         <input type="text" id="customVaultInput" placeholder="C:\Users\User\Documents\MyVault">
       </label>
 
       <label class="field">
-        <span>Подпапка</span>
+        <span data-i18n="subfolderLabel">Подпапка</span>
         <input type="text" id="subfolderInput" placeholder="YouTube Notes">
       </label>
 
-      <h3 class="settings-section-title">Записка</h3>
+      <h3 class="settings-section-title" data-i18n="secNote">Записка</h3>
 
       <div class="field">
-        <span>Шаблон заметки</span>
+        <span data-i18n="noteTemplateLabel">Шаблон заметки</span>
         <div class="pill-select" data-for="noteTemplateSelect" data-searchable="true">
           <select id="noteTemplateSelect" class="native-select-hidden">
             <option value="">Стандартный (встроенный)</option>
@@ -130,12 +130,12 @@
       </div>
 
       <label class="field">
-        <span>Шаблон имени файла</span>
+        <span data-i18n="filenameTemplateLabel">Шаблон имени файла</span>
         <input type="text" id="filenameTemplateInput" placeholder="{{date}} - {{title}}">
       </label>
 
       <div class="field">
-        <span>Теги</span>
+        <span data-i18n="tagsLabel">Теги</span>
         <input type="text" id="tagsInput" class="hidden" placeholder="youtube, конспект">
         <div class="settings-tags-picker" id="settingsTagsPicker">
           <div class="settings-tags-box" id="settingsTagsBox">
@@ -145,6 +145,7 @@
               id="settingsTagSearchInput"
               class="settings-tag-search"
               placeholder="Найти или добавить тег..."
+              data-i18n-placeholder="tagSearchPlaceholder"
               autocomplete="off"
               spellcheck="false"
             >
@@ -153,35 +154,53 @@
         </div>
       </div>
 
-      <div class="field">
-        <span>Тема оформления</span>
-        <div class="pill-select" data-for="themeSelect">
-          <select id="themeSelect" class="native-select-hidden">
-            <option value="auto">Авто (как Firefox)</option>
-            <option value="dark">Obsidian Dark</option>
-            <option value="light">Obsidian Light</option>
-          </select>
-          <button type="button" class="pill-select-trigger" aria-haspopup="listbox" aria-expanded="false">
-            <span class="pill-select-label">Авто (как Firefox)</span>
-            <svg class="pill-select-chevron" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>
-          </button>
-          <div class="pill-select-menu" role="listbox"></div>
+      <div class="field-row">
+        <div class="field">
+          <span data-i18n="themeLabel">Тема оформления</span>
+          <div class="pill-select" data-for="themeSelect">
+            <select id="themeSelect" class="native-select-hidden">
+              <option value="auto" data-i18n="themeAuto">Авто (как Firefox)</option>
+              <option value="dark">Obsidian Dark</option>
+              <option value="light">Obsidian Light</option>
+            </select>
+            <button type="button" class="pill-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="pill-select-label">Авто (как Firefox)</span>
+              <svg class="pill-select-chevron" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>
+            </button>
+            <div class="pill-select-menu" role="listbox"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span data-i18n="languageLabel">Язык</span>
+          <div class="pill-select" data-for="languageSelect">
+            <select id="languageSelect" class="native-select-hidden">
+              <option value="ru">Русский</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+            <button type="button" class="pill-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="pill-select-label">Русский</span>
+              <svg class="pill-select-chevron" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg>
+            </button>
+            <div class="pill-select-menu" role="listbox"></div>
+          </div>
         </div>
       </div>
 
       <label class="checkbox-field">
         <input type="checkbox" id="autoLoadCheckbox">
-        <span>Автоматически открывать существующий конспект видео</span>
+        <span data-i18n="autoLoadLabel">Автоматически открывать существующий конспект видео</span>
       </label>
 
       <label class="checkbox-field">
         <input type="checkbox" id="autoSaveCheckbox">
-        <span>Автосохранение через 3 сек. после ввода</span>
+        <span data-i18n="autoSaveLabel">Автосохранение через 3 сек. после ввода</span>
       </label>
 
       <label class="checkbox-field">
         <input type="checkbox" id="pauseOnTsCheckbox">
-        <span>Ставить видео на паузу при вставке таймкода</span>
+        <span data-i18n="pauseOnTsLabel">Ставить видео на паузу при вставке таймкода</span>
       </label>
 
       <div class="settings-footer">
@@ -191,7 +210,7 @@
 
     <main class="editor-wrap">
       <div class="obs-title-row">
-        <textarea id="filenameInput" class="obs-inline-title" rows="1" placeholder="Без названия" title="Название заметки (.md)"></textarea>
+        <textarea id="filenameInput" class="obs-inline-title" rows="1" placeholder="Без названия" title="Название заметки (.md)" data-i18n-placeholder="untitledPlaceholder" data-i18n-title="filenameInputTitle"></textarea>
       </div>
       <div id="liveEditor" class="obsidian-view obsidian-live"></div>
       <textarea id="noteEditor" class="hidden" spellcheck="true"></textarea>
@@ -199,15 +218,15 @@
 
     <div class="bottom-dock">
       <div class="toolbar-wrap">
-      <div class="figma-toolbar" role="toolbar" aria-label="Инструменты конспекта">
-        <button type="button" class="figma-btn primary" id="timestampBtn" title="Вставить таймкод видео (Ctrl+Shift+T)">
+      <div class="figma-toolbar" role="toolbar" aria-label="Инструменты конспекта" data-i18n-aria="toolbarAria">
+        <button type="button" class="figma-btn primary" id="timestampBtn" title="Вставить таймкод видео (Ctrl+Shift+T)" data-i18n-title="timestampTitle">
           <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="9" cy="9.5" r="5.5"/>
             <path d="M9 6.5v3l2 1.2M7 2.5h4"/>
           </svg>
         </button>
 
-        <button type="button" class="figma-btn" id="playPauseBtn" title="Пауза / Воспроизведение видео">
+        <button type="button" class="figma-btn" id="playPauseBtn" title="Пауза / Воспроизведение видео" data-i18n-title="playPauseTitle">
           <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="4.5,4.5 10,9 4.5,13.5"/>
             <line x1="12.5" y1="5" x2="12.5" y2="13"/>
@@ -215,7 +234,7 @@
           </svg>
         </button>
 
-        <button type="button" class="figma-btn" data-insert="## " title="Заголовок H2">
+        <button type="button" class="figma-btn" data-insert="## " title="Заголовок H2" data-i18n-title="h2Title">
           <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <line x1="6.5" y1="3.5" x2="5.5" y2="14.5"/>
             <line x1="12.5" y1="3.5" x2="11.5" y2="14.5"/>
@@ -224,14 +243,14 @@
           </svg>
         </button>
 
-        <button type="button" class="figma-btn" data-insert="- [ ] " title="Задача">
+        <button type="button" class="figma-btn" data-insert="- [ ] " title="Задача" data-i18n-title="todoTitle">
           <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3.5" y="3.5" width="11" height="11" rx="2.2"/>
             <path d="M6.5 9.2l1.8 1.8 3.4-3.6"/>
           </svg>
         </button>
 
-        <button type="button" class="figma-btn" data-insert="- " title="Пункт списка">
+        <button type="button" class="figma-btn" data-insert="- " title="Пункт списка" data-i18n-title="bulletTitle">
           <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="4" cy="5.5" r="0.9" fill="currentColor" stroke="none"/>
             <circle cx="4" cy="9" r="0.9" fill="currentColor" stroke="none"/>
@@ -242,13 +261,13 @@
           </svg>
         </button>
 
-        <button type="button" class="figma-btn" data-insert="> " title="Цитата">
+        <button type="button" class="figma-btn" data-insert="> " title="Цитата" data-i18n-title="quoteTitle">
           <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 13.5l1.2-2.6A5 5 0 1 1 9.5 14H4z"/>
           </svg>
         </button>
 
-        <button type="button" class="figma-btn" id="insertHeaderBtn" title="Вставить YAML шапку">
+        <button type="button" class="figma-btn" id="insertHeaderBtn" title="Вставить YAML шапку" data-i18n-title="insertHeaderTitle">
           <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8.5 3l1.2 3.3L13 7.5l-3.3 1.2L8.5 12l-1.2-3.3L4 7.5l3.3-1.2z"/>
             <path d="M13.5 11.5v3M12 13h3"/>
@@ -269,10 +288,10 @@
 
     <footer class="footer">
       <div class="save-goo-btn" id="saveGroup">
-        <button type="button" class="save-goo-pill" id="saveBtn" title="Записать .md файл в хранилище (Ctrl+S)">
+        <button type="button" class="save-goo-pill" id="saveBtn" title="Записать .md файл в хранилище (Ctrl+S)" data-i18n-title="saveBtnTitle">
           <span id="saveBtnLabel">Записать</span>
         </button>
-        <button type="button" class="save-goo-end" id="newNoteBtn" title="Новая заметка">
+        <button type="button" class="save-goo-end" id="newNoteBtn" title="Новая заметка" data-i18n-title="newNoteTitle">
           <svg class="save-goo-svg" viewBox="0 0 65 42" width="65" height="42" aria-hidden="true">
             <path d="M 0,0 L 2,0 C 10,0 10,13.5 16,13.5 C 22,13.5 23,11 29.15,6.15 L 44,21 L 29.15,35.85 C 23,31 22,28.5 16,28.5 C 10,28.5 10,42 2,42 L 0,42 Z"/>
             <circle cx="44" cy="21" r="21"/>

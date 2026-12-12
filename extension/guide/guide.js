@@ -231,6 +231,7 @@ let guideSettings = {
   defaultTags: "youtube, конспект",
   noteTemplatePath: "",
   theme: "auto",
+  language: "ru",
   autoLoadExisting: true,
   autoSave: false,
   pauseOnTimestamp: false
@@ -1159,7 +1160,9 @@ function renderVaultOptions() {
 
 async function saveGuideSettings() {
   try {
-    await browser.storage.local.set({ settings: guideSettings });
+    const stored = await browser.storage.local.get("settings");
+    const merged = { ...(stored && stored.settings ? stored.settings : {}), ...guideSettings };
+    await browser.storage.local.set({ settings: merged });
   } catch (_err) {
     // Ignore storage write errors.
   }
@@ -1207,6 +1210,11 @@ async function initGuide() {
     const stored = await browser.storage.local.get("settings");
     if (stored && stored.settings) {
       guideSettings = { ...guideSettings, ...stored.settings };
+      if (guideSettings.language && I18N[guideSettings.language]) {
+        currentLang = guideSettings.language;
+        const idx = GREETINGS.findIndex((g) => g.lang === currentLang);
+        if (idx >= 0) snapCtrl.greetingIdx = idx;
+      }
     }
   } catch (_err) {
     // Use defaults.
@@ -1222,6 +1230,8 @@ async function initGuide() {
       const lang = btn.dataset.lang;
       if (!I18N[lang]) return;
       currentLang = lang;
+      guideSettings.language = lang;
+      saveGuideSettings();
       applyTranslations();
       triggerGreetingForLang(lang);
     });

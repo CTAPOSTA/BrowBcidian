@@ -4,7 +4,34 @@ let activeDockTabId = null;
 let activeWindowId = null;
 let preferredPanelMode = "sidebar";
 let cachedHostBootstrap = null;
+let currentLanguage = "ru";
 const dockSessions = new Map();
+
+const BG_I18N = {
+  ru: {
+    tabNotYouTube: "Вкладка не является YouTube",
+    tabNotFound: "Вкладка не найдена",
+    cannotDockInternal: "Нельзя закрепить на служебной странице браузера. Выберите «Отдельное окно».",
+    unknownMode: "Неизвестный режим отображения"
+  },
+  en: {
+    tabNotYouTube: "Active tab is not YouTube",
+    tabNotFound: "Tab not found",
+    cannotDockInternal: "Cannot dock on a browser internal page. Choose Separate window.",
+    unknownMode: "Unknown display mode"
+  },
+  es: {
+    tabNotYouTube: "La pestaña no es YouTube",
+    tabNotFound: "Pestaña no encontrada",
+    cannotDockInternal: "No se puede acoplar en una página interna del navegador. Elige Ventana separada.",
+    unknownMode: "Modo de visualización desconocido"
+  }
+};
+
+function bgT(key) {
+  const dict = BG_I18N[currentLanguage] || BG_I18N.ru;
+  return dict[key] || BG_I18N.ru[key] || key;
+}
 
 async function getHostBootstrap(force = false) {
   if (!force && cachedHostBootstrap && cachedHostBootstrap.ok) {
@@ -31,13 +58,26 @@ async function getHostBootstrap(force = false) {
 getHostBootstrap(false).catch(() => {});
 
 browser.storage.local
-  .get("savedPanelMode")
+  .get(["savedPanelMode", "settings"])
   .then((stored) => {
     if (stored && typeof stored.savedPanelMode === "string" && stored.savedPanelMode) {
       preferredPanelMode = stored.savedPanelMode;
     }
+    if (stored && stored.settings && BG_I18N[stored.settings.language]) {
+      currentLanguage = stored.settings.language;
+    }
   })
   .catch(() => {});
+
+if (browser.storage && browser.storage.onChanged) {
+  browser.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName !== "local" || !changes.settings || !changes.settings.newValue) return;
+    const nextLang = changes.settings.newValue.language;
+    if (nextLang && BG_I18N[nextLang]) {
+      currentLanguage = nextLang;
+    }
+  });
+}
 
 function rememberPanelMode(mode) {
   if (!mode) return;
@@ -235,7 +275,7 @@ async function getActiveTabInfo(targetTabId) {
 async function sendTabVideoCommand(payload, targetTabId) {
   const tab = await resolveTargetTab(targetTabId);
   if (!tab || !isYouTubeUrl(tab.url)) {
-    return { ok: false, error: "Вкладка не является YouTube" };
+    return { ok: false, error: bgT("tabNotYouTube") };
   }
   try {
     return await browser.tabs.sendMessage(tab.id, payload);
@@ -349,7 +389,7 @@ async function switchPanelMode(msg, senderTabId = null) {
     const edge = targetMode.split(":")[1] || "right";
     const tab = await resolveTargetTab(null);
     if (!tab) {
-      return { ok: false, error: "Вкладка не найдена" };
+      return { ok: false, error: bgT("tabNotFound") };
     }
 
     if (fromMode === "closed") {
@@ -418,7 +458,7 @@ async function switchPanelMode(msg, senderTabId = null) {
       }
       return {
         ok: false,
-        error: "Нельзя закрепить на служебной странице браузера. Выберите «Отдельное окно»."
+        error: bgT("cannotDockInternal")
       };
     }
 
@@ -440,7 +480,7 @@ async function switchPanelMode(msg, senderTabId = null) {
     return { ok: true };
   }
 
-  return { ok: false, error: "Неизвестный режим отображения" };
+  return { ok: false, error: bgT("unknownMode") };
 }
 
 window.setHandoff = setHandoff;
