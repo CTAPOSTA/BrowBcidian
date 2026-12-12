@@ -17,7 +17,6 @@ const el = {
   hostAlertText: document.getElementById("hostAlertText"),
   retryHostBtn: document.getElementById("retryHostBtn"),
   alertGuideBtn: document.getElementById("alertGuideBtn"),
-  openGuideBtn: document.getElementById("openGuideBtn"),
   browseNotesBtn: document.getElementById("browseNotesBtn"),
   dockMenuBtn: document.getElementById("dockMenuBtn"),
   dockPopover: document.getElementById("dockPopover"),
@@ -2817,7 +2816,6 @@ function bindEvents() {
       }
     });
   };
-  if (el.openGuideBtn) el.openGuideBtn.addEventListener("click", openGuidePage);
   if (el.alertGuideBtn) el.alertGuideBtn.addEventListener("click", openGuidePage);
 
   el.timestampBtn.addEventListener("click", insertTimestamp);
