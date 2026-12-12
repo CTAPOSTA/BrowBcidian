@@ -10,8 +10,9 @@
     }
   },
   "icons": {
-    "48": "icons/icon.svg",
-    "96": "icons/icon.svg"
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
   },
   "permissions": [
     "nativeMessaging",
@@ -29,15 +30,16 @@
   "browser_action": {
     "default_title": "Открыть/скрыть конспект Obsidian",
     "default_icon": {
-      "32": "icons/icon.svg",
-      "64": "icons/icon.svg"
+      "32": "icons/icon-32.png",
+      "64": "icons/icon-64.png"
     }
   },
   "sidebar_action": {
     "default_title": "Obsidian Конспект",
     "default_panel": "sidebar/sidebar.html",
     "default_icon": {
-      "32": "icons/icon.svg"
+      "32": "icons/icon-32.png",
+      "64": "icons/icon-64.png"
     },
     "open_at_install": false
   },

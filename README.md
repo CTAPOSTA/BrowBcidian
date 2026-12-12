@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="extension/icons/icon-128.png" width="84" alt="Obsidian YouTube Notes">
+</p>
+
 # Obsidian YouTube Notes
 
 Расширение для Firefox (Manifest V2), которое позволяет вести конспекты видео с YouTube и любых веб-страниц в стиле Obsidian и записывать `.md`-файлы с изображениями напрямую в ваше хранилище Obsidian.
@@ -64,7 +68,7 @@ extension/
   dock.js             # Встроенный док-контейнер (Shadow DOM)
   sidebar/            # Интерфейс редактора, настроек и дерева хранилища
   guide/              # Пошаговый мастер настройки и встроенная копия host.py
-  icons/              # Иконка расширения
+  icons/              # Иконки расширения (PNG 32–128px)
 native-host/
   host.py             # Python Native Messaging Host (stdio, чтение/запись, выбор папки)
   install_host.ps1    # Регистрация Native Host в Windows (HKCU)
