@@ -1011,8 +1011,9 @@ async function downloadOneClickInstaller() {
   if (!el.installHostBtn) return;
   el.installHostBtn.disabled = true;
   try {
-    const resp = await fetch(browser.runtime.getURL("guide/host.py"));
-    const bytes = new Uint8Array(await resp.arrayBuffer());
+    const resp = await fetch(browser.runtime.getURL("guide/host-payload.json"));
+    const payload = await resp.json();
+    const bytes = new TextEncoder().encode(payload && payload.code ? payload.code : "");
     const batContent = buildOneClickInstallerBat(bytesToBase64(bytes));
     const blob = new Blob([batContent], { type: "application/octet-stream" });
     const url = URL.createObjectURL(blob);

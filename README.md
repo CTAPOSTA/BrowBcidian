@@ -67,7 +67,7 @@ extension/
   content.js          # Метаданные YouTube и управление плеером
   dock.js             # Встроенный док-контейнер (Shadow DOM)
   sidebar/            # Интерфейс редактора, настроек и дерева хранилища
-  guide/              # Пошаговый мастер настройки и встроенная копия host.py
+  guide/              # Пошаговый мастер настройки и встроенный payload host-payload.json
   icons/              # Иконки расширения (PNG 32–128px)
 native-host/
   host.py             # Python Native Messaging Host (stdio, чтение/запись, выбор папки)

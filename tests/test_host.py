@@ -206,9 +206,9 @@ class NativeHostTests(unittest.TestCase):
 
     def test_guide_bundled_host_matches_canonical(self):
         root = Path(__file__).resolve().parents[1]
-        canonical = (root / "native-host" / "host.py").read_bytes()
-        bundled = (root / "extension" / "guide" / "host.py").read_bytes()
-        self.assertEqual(canonical, bundled)
+        canonical = (root / "native-host" / "host.py").read_text(encoding="utf-8")
+        bundled_obj = json.loads((root / "extension" / "guide" / "host-payload.json").read_text(encoding="utf-8"))
+        self.assertEqual(canonical, bundled_obj["code"])
 
     def test_stdio_native_framing_roundtrip(self):
         bat_path = Path(__file__).resolve().parents[1] / "native-host" / "obsidian_yt_notes.bat"
