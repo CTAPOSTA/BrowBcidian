@@ -98,7 +98,12 @@ const SIDEBAR_I18N = {
     seekTo: (label) => `Перемотать на ${label}`,
     openNoteTitle: (name) => `Открыть заметку: ${name}`,
     noteNotFound: (name) => `Заметка [[${name}]] не найдена в хранилище`,
-    switchModeFailed: "Не удалось переключить расположение"
+    switchModeFailed: "Не удалось переключить расположение",
+    refreshNoteTitle: "Обновить данные со страницы",
+    refreshConfirmMessage: "Есть несохранённые изменения. Обновить заметку данными с новой страницы?",
+    refreshConfirmSave: "Сохранить и обновить",
+    refreshConfirmDiscard: "Обновить без сохранения",
+    refreshConfirmCancel: "Отмена"
   },
   en: {
     minimizeTitle: "Minimize",
@@ -186,7 +191,12 @@ const SIDEBAR_I18N = {
     seekTo: (label) => `Seek to ${label}`,
     openNoteTitle: (name) => `Open note: ${name}`,
     noteNotFound: (name) => `Note [[${name}]] not found in vault`,
-    switchModeFailed: "Could not switch panel layout"
+    switchModeFailed: "Could not switch panel layout",
+    refreshNoteTitle: "Refresh from current page",
+    refreshConfirmMessage: "You have unsaved changes. Refresh the note from the current page?",
+    refreshConfirmSave: "Save & refresh",
+    refreshConfirmDiscard: "Discard & refresh",
+    refreshConfirmCancel: "Cancel"
   },
   es: {
     minimizeTitle: "Minimizar",
@@ -274,7 +284,12 @@ const SIDEBAR_I18N = {
     seekTo: (label) => `Ir a ${label}`,
     openNoteTitle: (name) => `Abrir nota: ${name}`,
     noteNotFound: (name) => `Nota [[${name}]] no encontrada`,
-    switchModeFailed: "No se pudo cambiar la posición del panel"
+    switchModeFailed: "No se pudo cambiar la posición del panel",
+    refreshNoteTitle: "Actualizar desde la página actual",
+    refreshConfirmMessage: "Tienes cambios sin guardar. ¿Actualizar la nota desde la página actual?",
+    refreshConfirmSave: "Guardar y actualizar",
+    refreshConfirmDiscard: "Actualizar sin guardar",
+    refreshConfirmCancel: "Cancelar"
   }
 };
 
@@ -292,6 +307,11 @@ const el = {
   retryHostBtn: document.getElementById("retryHostBtn"),
   alertGuideBtn: document.getElementById("alertGuideBtn"),
   browseNotesBtn: document.getElementById("browseNotesBtn"),
+  refreshPageBtn: document.getElementById("refreshPageBtn"),
+  confirmRefreshModal: document.getElementById("confirmRefreshModal"),
+  confirmSaveRefreshBtn: document.getElementById("confirmSaveRefreshBtn"),
+  confirmDiscardRefreshBtn: document.getElementById("confirmDiscardRefreshBtn"),
+  confirmCancelRefreshBtn: document.getElementById("confirmCancelRefreshBtn"),
   dockMenuBtn: document.getElementById("dockMenuBtn"),
   dockPopover: document.getElementById("dockPopover"),
   toggleSettingsBtn: document.getElementById("toggleSettingsBtn"),
@@ -3412,8 +3432,80 @@ async function createNewNote() {
   syncDockSnapshotNow();
 }
 
+async function performPageRefresh() {
+  if (el.refreshPageBtn) {
+    el.refreshPageBtn.disabled = true;
+    el.refreshPageBtn.classList.add("is-spinning");
+  }
+  try {
+    setSettingsOpen(false);
+    el.notesBrowserPanel.classList.add("hidden");
+    await refreshActiveContext(true);
+    syncDockSnapshotNow();
+  } finally {
+    if (el.refreshPageBtn) {
+      el.refreshPageBtn.disabled = false;
+      el.refreshPageBtn.classList.remove("is-spinning");
+    }
+  }
+}
+
+function setRefreshConfirmOpen(open) {
+  if (!el.confirmRefreshModal) return;
+  el.confirmRefreshModal.classList.toggle("hidden", !open);
+}
+
+async function handleRefreshFromPage() {
+  if (dirty) {
+    setRefreshConfirmOpen(true);
+    return;
+  }
+  await performPageRefresh();
+}
+
   el.saveBtn.addEventListener("click", saveNote);
   el.newNoteBtn.addEventListener("click", createNewNote);
+  if (el.refreshPageBtn) {
+    el.refreshPageBtn.addEventListener("click", handleRefreshFromPage);
+  }
+  if (el.confirmSaveRefreshBtn) {
+    el.confirmSaveRefreshBtn.addEventListener("click", async () => {
+      const saved = await saveNote();
+      if (!saved) return;
+      setRefreshConfirmOpen(false);
+      await performPageRefresh();
+    });
+  }
+  if (el.confirmDiscardRefreshBtn) {
+    el.confirmDiscardRefreshBtn.addEventListener("click", async () => {
+      if (currentKey) {
+        await removeDraft(currentKey);
+      }
+      dirty = false;
+      setRefreshConfirmOpen(false);
+      await performPageRefresh();
+    });
+  }
+  if (el.confirmCancelRefreshBtn) {
+    el.confirmCancelRefreshBtn.addEventListener("click", () => setRefreshConfirmOpen(false));
+  }
+  if (el.confirmRefreshModal) {
+    el.confirmRefreshModal.addEventListener("click", (ev) => {
+      if (ev.target === el.confirmRefreshModal) {
+        setRefreshConfirmOpen(false);
+      }
+    });
+  }
+  document.addEventListener("keydown", (ev) => {
+    if (
+      ev.key === "Escape" &&
+      el.confirmRefreshModal &&
+      !el.confirmRefreshModal.classList.contains("hidden")
+    ) {
+      ev.preventDefault();
+      setRefreshConfirmOpen(false);
+    }
+  });
 
   if (window.self !== window.top) {
     document.addEventListener(
